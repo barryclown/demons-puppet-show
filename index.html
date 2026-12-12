@@ -1297,18 +1297,16 @@ function splat(x, y, r, ang, seed, flat = 1) {
   ctx.fillStyle = 'rgba(255,180,160,0.35)'; ctx.beginPath(); ctx.ellipse(-r * 0.3, -r * 0.3, r * 0.4, r * 0.18, -0.5, 0, TAU); ctx.fill();
   ctx.restore();
 }
-// design note 12/12: the scallops read as one red blob; alternate two reds, fold lines and a gold piping so each one stands apart
+// the scallops read as one red blob: alternate two reds, a solid gold hem and a bold ink outline so each one stands apart
 function valance(y0, y1) {
   ctx.fillStyle = PAL.red; ctx.fillRect(0, y0, W, y1 - y0);
-  for (let x = 0, n = 0; x <= W; x += 48, n++) {
-    const cx = x + 24;
-    ctx.beginPath(); ctx.moveTo(x, y1); ctx.arc(cx, y1, 24, Math.PI, 0, true); ctx.closePath(); ctx.fillStyle = n % 2 ? '#a81b16' : PAL.red; ctx.fill();
-    ctx.lineWidth = 1.4; ctx.strokeStyle = 'rgba(80,8,6,0.55)';
-    for (const fx of [-9, 9]) { ctx.beginPath(); ctx.moveTo(cx + fx * 1.2, y1 - 6); ctx.quadraticCurveTo(cx + fx, y1 + 8, cx + fx * 0.75, y1 + 17); ctx.stroke(); }
-    ctx.beginPath(); ctx.arc(cx, y1, 19.5, 0.12 * Math.PI, 0.88 * Math.PI); ctx.lineWidth = 2.4; ctx.strokeStyle = PAL.yellow; ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x, y1); ctx.arc(cx, y1, 24, Math.PI, 0, true); ctx.lineWidth = 2.8; ctx.strokeStyle = PAL.ink; ctx.stroke();
+  for (let x = 0, n = 0; x <= W; x += 48, n++) { // design note 12/13: plain shapes only, no fold lines or half arcs (they read as broken scribbles)
+    const cx = x + 24, sc = () => { ctx.beginPath(); ctx.moveTo(x, y1); ctx.arc(cx, y1, 24, Math.PI, 0, true); ctx.closePath(); };
+    sc(); ctx.fillStyle = n % 2 ? '#a81b16' : PAL.red; ctx.fill();
+    ctx.save(); sc(); ctx.clip(); ctx.beginPath(); ctx.arc(cx, y1, 24, 0, Math.PI); ctx.lineWidth = 9; ctx.strokeStyle = PAL.yellow; ctx.stroke(); ctx.restore(); // a solid gold hem along the whole edge
+    sc(); ctx.lineWidth = 2.8; ctx.strokeStyle = PAL.ink; ctx.stroke();
   }
-  ctx.beginPath(); ctx.moveTo(0, y1); ctx.lineTo(W, y1); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(28,20,16,0.6)'; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, y1); ctx.lineTo(W, y1); ctx.lineWidth = 2.4; ctx.strokeStyle = PAL.ink; ctx.stroke();
 }
 function drip(st, age) { // a run of blood sliding down from a splatter
   if (st.r < 3) return;
@@ -1321,9 +1319,11 @@ function drip(st, age) { // a run of blood sliding down from a splatter
 // and the fingers point out toward each puppet, so outer hands stay clear of the side drapes. ?handang= / ?handdir=in|same to try others
 const HAND_ANG = (+Q.get('handang') || 0) * Math.PI / 180, HAND_DIR = Q.get('handdir') || 'out'; // v0.6.1's in-screen turn, now off (design note meant the viewing angle)
 function handBase(x) { return HAND_DIR === 'same' ? HAND_ANG : Math.sign(480 - x) * (HAND_DIR === 'in' ? -HAND_ANG : HAND_ANG); }
+// design note 12/13: each player's hand is a different human skin tone: [skin, shade, nail]
+const SKIN_TONES = [['#fae8da', '#dcb49b', '#fff3ea'], ['#86533a', '#5b3423', '#c99a80'], ['#e9b896', '#c58764', '#f6dccb'], ['#b47447', '#83502c', '#e2b693']];
 function puppeteerHand(x, y, sc, tilt, o = {}) {
   const view = o.view ?? HAND_VIEW;
-  const skin = o.demon ? '#b8291f' : '#e9b896', shade = o.demon ? '#6f130c' : '#c58764', nail = '#f6dccb', cu = o.curl || [0, 0, 0, 0, 0];
+  const tone = o.demon ? ['#b8291f', '#6f130c', '#f6dccb'] : (o.skin || SKIN_TONES[2]), skin = tone[0], shade = tone[1], nail = tone[2], cu = o.curl || [0, 0, 0, 0, 0];
   ctx.save(); ctx.translate(x, y); ctx.rotate(tilt); ctx.scale(sc, sc);
   // design note 12/12: depth and motion said simply: flat colour, one hard shadow on the far side, ink outline, one crisp drop shadow
   const hardShade = (path, x0, y0, w0, h0, col) => { ctx.save(); path(); ctx.clip(); ctx.fillStyle = col; ctx.fillRect(x0, y0, w0, h0); ctx.restore(); };
@@ -1768,7 +1768,7 @@ const POSE = {
     for (const c of G.chars) {
       const hooked = this.hooked === c && this.phase === 'hook';
       if (c.out && !hooked) { // empty spot: a cut string still swinging
-        txt(nameOf(c), c.x, 462, 13, '#7d6c55', 'center', '900', PAL.ink);
+        // nothing left on the empty spot, not even the name (design note 12/13)
         continue;
       }
       let x = c.x, lift = c.jerk * 6 + (c.fin ? Math.abs(Math.sin(T * 7 + c.i)) * 5 : 0), rot = c.stall > 0 ? Math.sin(T * 40) * 0.12 : 0;
@@ -1806,7 +1806,7 @@ const POSE = {
       }
       const wx = hx + Math.sin(tilt) * 55, wy = hy - Math.cos(tilt) * 55; // wrist (cuff) position
       if (wrapped) hookWrap(wx, wy, this.hookSide, 'back');
-      puppeteerHand(hx, hy, 0.95, tilt, { curl, sleeve: c.m.color, stripe: c.m.stripe, cuff: c === human ? PAL.yellow : PAL.white, ang: arm - (tilt - handBase(c.x)) * 0.6, stains: c.stainsH, sweat, T: T + c.bob });
+      puppeteerHand(hx, hy, 0.95, tilt, { curl, skin: SKIN_TONES[c.i % 4], sleeve: c.m.color, stripe: c.m.stripe, cuff: c === human ? PAL.yellow : PAL.white, ang: arm - (tilt - handBase(c.x)) * 0.6, stains: c.stainsH, sweat, T: T + c.bob });
       if (hooked) { // front of the cane is drawn after the valance so the whole hook shows
         const sd = this.hookSide, q = Math.min(1, this.pt / HK_IN), fly = Math.pow(1 - q, 3) * 620; // eases in, slowing as it arrives
         hookAt = wrapped ? ['wrap', wx, wy, sd] : ['open', wx + sd * (fly + 26), wy, sd];
