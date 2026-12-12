@@ -1,0 +1,7 @@
+*.log
+*.tmp
+修改日誌*.md
+gametest_out/
+__pycache__/
+.vs/
+.idea/
