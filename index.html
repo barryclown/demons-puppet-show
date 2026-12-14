@@ -68,7 +68,7 @@ const REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: red
 // ---------------------------------------------------------------- language (EN / 中文), toggle with L or the title-screen button
 const I18N = {
   en: {
-    titleTop: "THE DEMON'S", title1: 'PUPPET SHOW', title2: 'A SNOWED-IN CHRISTMAS',
+    titleTop: "THE DEMON'S", title1: 'PUPPET SHOW', title2: '',
     story: 'Lost in a blizzard, four travelers found a lonely lodge. Inside waited a demon toymaker. One snap, and they were puppets on his strings: "It’s Christmas! Put on a show. Only the winner gets their strings cut."',
     or: 'or', start: 'Press ENTER or click to start', controls: 'Mute: M   ·   Language: L   ·   Film FX: F', btnStart: '▶  START', btnSolo: 'SINGLE PLAYER', btnMulti: 'MULTIPLAYER', btnRoom: '🔑 ROOM', btnSet: '⚙ SETTINGS', menuBack: 'ESC  ·  back', btnBack: 'BACK', btnHost: 'HOST A ROOM', btnJoin: 'JOIN A ROOM',
     set: { title: 'SETTINGS', sound: 'Sound  (M)', film: 'Old-film effect  (F)', full: 'Full screen', on: 'ON', off: 'OFF', close: 'ESC  ·  close' },
@@ -3955,7 +3955,7 @@ function drawStageScene(o) {
     circ(bx, by, 4.2, on ? '#fff2a8' : '#8a6a20', 1.2);
   }
   if (L.titleTop) bigTxt(L.titleTop, 480, sy + 34, 22, PAL.white);
-  bigTxt(L.title1, 480, sy + (L.titleTop ? 74 : L.title2 ? 62 : 70), L.titleTop ? 58 : 64, PAL.yellow);
+  bigTxt(L.title1, 480, sy + (L.titleTop ? (L.title2 ? 74 : 82) : L.title2 ? 62 : 70), L.titleTop ? 58 : 64, PAL.yellow);
   if (L.title2) txt(L.title2, 480, sy + (L.titleTop ? 108 : 104), L.titleTop ? 14 : 18, PAL.paper, 'center', '900', null, FONT_BODY);
   drawFlakes();
   const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.45, W / 2, H / 2, H * 0.95);
