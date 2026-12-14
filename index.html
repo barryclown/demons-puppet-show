@@ -160,7 +160,7 @@ const I18N = {
 };
 let LANG = (Q.get('lang') === 'zh' || Q.get('lang') === 'en') ? Q.get('lang') : null;
 if (!LANG) { try { LANG = localStorage.getItem('snowedin.lang'); } catch (e) {} }
-if (LANG !== 'zh' && LANG !== 'en') LANG = /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
+if (LANG !== 'zh' && LANG !== 'en') LANG = 'en'; /* design note 12/14: English by default; L or ?lang=zh switches */
 const TX = () => I18N[LANG];
 function toggleLang() { LANG = LANG === 'en' ? 'zh' : 'en'; try { localStorage.setItem('snowedin.lang', LANG); } catch (e) {} }
 const nameCol = c => ({ [PAL.red]: '#f0473f', [PAL.blue]: '#6b9bf0', [PAL.green]: '#45b862', [PAL.yellow]: PAL.yellow })[c.m.color] || PAL.paper; // design note 12/14: every name in its puppet's colour (Greta yellow); red and blue a touch brighter to read on dark
