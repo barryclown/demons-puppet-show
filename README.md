@@ -2,29 +2,24 @@
 
 English | [繁體中文](README.zh-TW.md)
 
-**Play in the browser: <https://barryclown.github.io/demons-puppet-show/>** (desktop browser with a keyboard; no install)
+**Play in the browser: <https://barryclown.github.io/demons-puppet-show/>** (desktop browser, mouse or keyboard; no install)
 
-Four travellers snowed in at a mountain lodge have been turned into string puppets by a demon puppeteer. On his Christmas stage, the demon sets a wooden dummy in a pose; copy it by pressing the keys that appear, in order, before the clock runs out. Whoever is too slow gets hooked off the stage.
+Christmas Eve. A blizzard shuts the island town in. Four strangers follow the only light left on the street into a theatre, the doors slam behind them, and a demon turns them into string puppets. Only the winner gets one string cut.
 
-![Gameplay: the demon's dummy shows a pose, the keys to press appear below](docs/gameplay.png)
+![Gameplay: the demon's teeth, every tooth that can be pressed glows](docs/gameplay.png)
 
-## How to play
+## Games
 
-- The dummy in the middle strikes a pose, then a 3-2-1 countdown starts.
-- Press the keys shown at the bottom, left to right. Each correct key pulls one string and moves one body part.
-- Not done when the clock hits 0: you are hooked off. Poses get longer (5 → 7 → 9 → 13 keys).
-- From pose 5 the stage is on fire: the slowest puppet is out every pose, and a single wrong key gets you hooked at once.
-- Single player against three computer puppets, or multiplayer with friends: one player hosts and shares a 4-letter room code.
-- Keys: M mute, L language (English / 繁體中文), F old-film effect.
-
-## Design notes
-
-| Choice | Why |
+| Game | What you do |
 |---|---|
-| Keys drive strings, strings drive limbs | The player is a puppet: control is indirect on purpose |
-| The demon's hand drums, its dummy sways with it | Everything on stage hangs from a hand, so idle motion travels down the strings |
-| Fire mode: a slip is fatal | The last stretch rewards accuracy over raw speed |
-| Clock shows 13 but runs fast | Feels like more time than it is |
+| Strike a Pose | Press the keys shown, in order, to copy the dummy's pose. The slowest puppet is hooked off. |
+| Nutcracker Roulette | Watch the soldiers swap, load, unload and repaint, then take turns picking one. A loaded one fires. |
+| Paper Cut | Move your heart on the demon's sheet. It cuts across the paper and tapes it back; then it gets serious. |
+| The Demon's Teeth | Walk into the mouth and press a tooth. Whoever finds the cavity gets a "thank you". |
+
+- Rounds are drawn from the four games. Points go by finishing order; first to 10 points ends the match.
+- Single player against three computer puppets, or up to 4 players online: one player hosts and shares a 4-letter room code.
+- Each game shows the keys it uses before it starts. M mute, L language (English / 繁體中文), F old-film effect.
 
 ## Play locally
 
@@ -32,11 +27,11 @@ The whole game is one file. Download `index.html` and open it in a browser. Mult
 
 ## Limits
 
-- Built for the GameDev.tv Holiday Jam 2026 (theme: Snowed In). Work in progress; only the Strike a Pose stage is in the rotation right now.
-- Tested in desktop Chrome. Phones and tablets are not supported (needs a keyboard).
+- Made for the GameDev.tv Holiday Jam 2026 (theme: Snowed In).
+- Tested in desktop Chrome. Phones and tablets are not supported.
 - Multiplayer between different home networks has not been widely tested.
 - Code comments are in English and some Chinese.
 
 ## License
 
-MIT, see [LICENSE](LICENSE). All art is drawn in code; music and sound are synthesized with Web Audio. No third-party assets.
+Code: MIT, see [LICENSE](LICENSE). The opening comic pages are image files supplied by the author and are not covered by the MIT license (all rights reserved). Everything else is drawn in code; music and sound are synthesized with Web Audio. Multiplayer uses [PeerJS](https://peerjs.com/) (MIT), loaded at runtime.
